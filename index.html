@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ремонт квартир - Тестовый сайт для практики</title>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WFQJ7PVH');</script>
+    <!-- End Google Tag Manager -->
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function pushDL(data) {
+            window.dataLayer.push(data);
+            console.log('%c[dataLayer.push]', 'color:#4CAF50;font-weight:bold', data);
+        }
+    </script>
+
     <style>
         * { box-sizing: border-box; }
         body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
@@ -58,27 +75,13 @@
         .overlay-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 150; }
         .overlay-bg.open { display: block; }
     </style>
-
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WFQJ7PVH');</script>
-
-    <!-- dataLayer нужно объявить ДО GTM-контейнера -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function pushDL(data) {
-            window.dataLayer.push(data);
-            console.log('%c[dataLayer.push]', 'color:#4CAF50;font-weight:bold', data);
-        }
-    </script>
-
 </head>
 <body>
 
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WFQJ7PVH"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WFQJ7PVH"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <h1>Качественный ремонт квартир под ключ</h1>
     <p>Делаем быстро, качественно и с гарантией 3 года. Бесплатный выезд замерщика!</p>
@@ -191,7 +194,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const p = PRODUCTS.find(x => x.id === id);
             if (!p) return;
 
-            // GA4 select_item — клик по карточке товара в списке
             pushDL({
                 event: 'select_item',
                 ecommerce: {
@@ -211,7 +213,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             `;
             document.getElementById('product-modal').classList.add('open');
 
-            // GA4 view_item — открыта карточка товара
             pushDL({
                 event: 'view_item',
                 ecommerce: {
@@ -361,7 +362,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             document.getElementById('checkout-form').classList.remove('open');
             document.getElementById('purchase-success').classList.add('open');
 
-            // Виртуальная "спасибо-страница" для истории URL / GTM History Change trigger
             history.pushState(null, null, '/order-success');
 
             cart = [];
@@ -374,7 +374,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         renderProducts();
         renderCart();
 
-        // GA4 view_item_list — список товаров показан на странице
         pushDL({
             event: 'view_item_list',
             ecommerce: {
@@ -383,7 +382,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             }
         });
 
-        // Оригинальная форма заявки на замер
         function submitForm(event) {
             event.preventDefault();
             document.getElementById('lead-form').style.display = 'none';
